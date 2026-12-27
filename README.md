@@ -1,6 +1,10 @@
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=32&duration=2000&pause=300&center=true&vCenter=true&multiline=false&repeat=true&width=900&lines=Hi!;Welcome+to+my+profile!;I+am+Konark+%F0%9F%98%8E;Software+Development+%7C+Artificial+Intelligence" alt="Typing animation">
-</p>
+<a href="https://github.com/konark2006">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg">
+    <source media="(prefers-color-scheme: light)" srcset="light_mode.svg">
+    <img alt="Konark's GitHub profile card" src="dark_mode.svg">
+  </picture>
+</a>
 
 ---
 
@@ -53,6 +57,10 @@ Data Structures & Algorithms, Programming in C/C++, Scientific Programming (Pyth
 ---
 
 ## 🚀 Projects
+
+### 🔍 [Contradiction Detector](https://github.com/konark2006/contradiction-detector)
+Python · MLX · Qwen3.5 · gpt-oss-20b · Kev decision model · FastAPI
+- Finds contradictions between software requirements fully offline with free models: Qwen proposes pairs, a Kev decision-model gate drops harmless ones (31% fewer verifier calls, no real conflict lost), gpt-oss verifies; includes a web app and a comparison with formal reasoning (Prolog)
 
 ### 📈 [IPO Web App](https://github.com/konark2006/ipo-web-app)
 Django · PostgreSQL · Django REST Framework · HTML · Bootstrap  
