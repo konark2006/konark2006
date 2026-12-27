@@ -66,7 +66,7 @@ Python · MLX · Qwen3.5 · gpt-oss-20b · Kev decision model · FastAPI
 Flask · Google Gemini Vision API · Jinja2 · OCR · PyPDF2  
 - Developed an AI-powered exam evaluation platform enabling OCR-based answer extraction, automated feedback generation, and performance analytics
 
-### 🧠 ClusterBuster
+### 🧠 [ClusterBuster](https://github.com/konark2006/ClusterBuster)
 Python · BERTopic · Sentence Transformers · UMAP · HDBSCAN  
 - Implemented an end-to-end text clustering pipeline for large-scale university web data using embeddings, dimensionality reduction, and topic modeling
 
