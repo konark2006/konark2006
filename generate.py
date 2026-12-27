@@ -5,6 +5,7 @@ Action runs it once a day.
   python generate.py
 """
 import os
+import random
 from datetime import date
 from html import escape
 
@@ -62,8 +63,48 @@ def header(title):
     return tspans([("t", f"- {title} " + "—" * max(4, WIDTH - len(title) - 3))])
 
 
+def skyline(x0, y0, w, h):
+    """A night-time city: buildings whose lit windows look like commit squares. Same seed = same city every day."""
+    rng = random.Random(2006)
+    sky, ground = "#0d1117", y0 + h - 14
+    out = [f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="10" fill="{sky}"/>']
+    for _ in range(40):                                              # stars
+        sx, sy = x0 + rng.uniform(8, w - 8), y0 + rng.uniform(8, h * 0.45)
+        out.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{rng.choice([0.6, 0.8, 1.1])}" fill="#c9d1d9" '
+                   f'opacity="{rng.uniform(0.35, 0.9):.2f}"/>')
+    for _ in range(5):                                               # a few sparkles
+        sx, sy, r = x0 + rng.uniform(20, w - 20), y0 + rng.uniform(12, h * 0.35), rng.uniform(3, 4.5)
+        out.append(f'<path d="M{sx:.1f} {sy - r:.1f}L{sx + .9:.1f} {sy - .9:.1f}L{sx + r:.1f} {sy:.1f}L{sx + .9:.1f} '
+                   f'{sy + .9:.1f}L{sx:.1f} {sy + r:.1f}L{sx - .9:.1f} {sy + .9:.1f}L{sx - r:.1f} {sy:.1f}L{sx - .9:.1f} '
+                   f'{sy - .9:.1f}Z" fill="#e6edf3" opacity="0.8"/>')
+    windows = ["#39d353", "#26a641", "#39d353", "#f778ba", "#e3b341", "#58a6ff", "#bc8cff", "#ff7b72", "#56d4dd"]
+    for layer, (shade, lit_p, scale) in enumerate([("#161b22", 0.18, 0.75), ("#21262d", 0.5, 1.0)]):
+        x = x0 + 6 - (layer * 9)
+        while x < x0 + w - 6:
+            bw = rng.choice([22, 28, 34, 40, 46])
+            bw = min(bw, x0 + w - 6 - x)
+            if bw < 14:
+                break
+            centre = 1 - abs((x - x0) / w - 0.62) * 1.1                 # taller towards the right, like a downtown
+            bh = max(30, min(h * 0.78, h * scale * rng.uniform(0.25, 0.75) * (0.55 + centre)))
+            top = ground - bh
+            out.append(f'<rect x="{x:.1f}" y="{top:.1f}" width="{bw}" height="{bh:.1f}" fill="{shade}"/>')
+            if layer:
+                out.append(f'<rect x="{x:.1f}" y="{top:.1f}" width="{bw}" height="2" fill="#8957e5"/>')  # rooftop
+                if rng.random() < 0.25:                              # antenna
+                    out.append(f'<rect x="{x + bw / 2 - .5:.1f}" y="{top - 14:.1f}" width="1" height="14" fill="#8957e5"/>')
+            for wy in range(int(top) + 8, int(ground) - 6, 9):        # windows on a grid
+                for wx in range(int(x) + 5, int(x + bw) - 7, 8):
+                    if rng.random() < lit_p:
+                        out.append(f'<rect x="{wx}" y="{wy}" width="4" height="4" rx="1" '
+                                   f'fill="{rng.choice(windows)}" opacity="{0.55 if not layer else 1}"/>')
+            x += bw + rng.choice([0, 2, 4, 8])
+    out.append(f'<rect x="{x0}" y="{ground:.1f}" width="{w}" height="2" fill="#8957e5" opacity="0.8"/>')  # street
+    out.append(f'<rect x="{x0}" y="{ground + 2:.1f}" width="{w}" height="12" fill="#56d4dd" opacity="0.12"/>')
+    return "\n".join(out)
+
+
 def build(colors):
-    art = open(os.path.join(os.path.dirname(__file__) or ".", "ascii.txt")).read().rstrip("\n").split("\n")
     lines = [tspans([("t", f"{USER}@github "), ("t", "—" * (WIDTH - len(USER) - 8))])]
     lines.append(tspans([("t", ". "), ("k", "Status"), ("t", ":"),
                          ("d", " " + "." * (WIDTH - 31) + " "), ("ok", "● "), ("v", "Running (stable)")]))
@@ -73,10 +114,8 @@ def build(colors):
     lines.append(tspans([("t", "—" * WIDTH)]))
 
     step, top = 20, 30
-    height = max(len(art), len(lines)) * step + top + 10
-    art_top = top + max(0, len(lines) - len(art)) * step // 2          # centre the picture next to the text
-    art_svg = "\n".join(f'<tspan x="20" y="{art_top + i * step}">{escape(row)}</tspan>' for i, row in enumerate(art))
-    text_top = top + max(0, len(art) - len(lines)) * step // 2        # and the text next to the picture
+    height = max(len(lines) * step + top + 20, 400)
+    text_top = top + (height - 20 - top - len(lines) * step) // 2 + 10   # centre the text vertically
     text_svg = "\n".join(f'<tspan x="470" y="{text_top + i * step}">{line}</tspan>' for i, line in enumerate(lines))
     c = colors
     return f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -87,9 +126,7 @@ def build(colors):
 text, tspan {{white-space: pre;}}
 </style>
 <rect width="1030px" height="{height}px" fill="{c["bg"]}" rx="15"/>
-<text x="15" y="{top}" fill="{c["art"]}" class="ascii">
-{art_svg}
-</text>
+{skyline(15, 15, 430, height - 30)}
 <text x="470" y="{top}" fill="{c["text"]}">
 {text_svg}
 </text>

@@ -4,7 +4,7 @@ on:
     - cron: "0 4 * * *"      # every day at 04:00 UTC
   workflow_dispatch:          # and on demand (Actions tab -> Run workflow)
   push:
-    paths: ["generate.py", "ascii.txt"]
+    paths: ["generate.py"]
 permissions:
   contents: write
 jobs:
