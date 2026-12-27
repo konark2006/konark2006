@@ -73,7 +73,7 @@ Python · BERTopic · Sentence Transformers · UMAP · HDBSCAN
 ---
 
 ## 📫 Get in touch
-- Email: **konarkmishra2006@gmail.com**
+- Email: **itsmekonark@gmail.com**
 - LinkedIn: **https://www.linkedin.com/in/konark2006/**
 - GitHub: **https://github.com/konark2006**
 - Telegram: **@konark2006**
