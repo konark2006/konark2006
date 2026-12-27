@@ -65,9 +65,16 @@ def header(title):
 
 def blink(rng, low, slow=False):
     """An SVG <animate> that dims an element and lights it again, at its own pace."""
-    dur = rng.uniform(4, 8) if slow else rng.uniform(1.8, 5)
-    return (f'<animate attributeName="opacity" values="1;{low};1" dur="{dur:.1f}s" begin="{rng.uniform(0, 4):.1f}s" '
+    dur = rng.uniform(2.5, 5) if slow else rng.uniform(0.9, 2.8)
+    return (f'<animate attributeName="opacity" values="1;{low};1" dur="{dur:.1f}s" begin="{rng.uniform(0, 3):.1f}s" '
             f'repeatCount="indefinite"/>')
+
+
+def flash(rng, color):
+    """A window that briefly flashes bright white, then goes back to its colour."""
+    dur = rng.uniform(2.5, 6)
+    return (f'<animate attributeName="fill" values="{color};{color};#ffffff;{color}" keyTimes="0;0.8;0.88;1" '
+            f'dur="{dur:.1f}s" begin="{rng.uniform(0, 4):.1f}s" repeatCount="indefinite"/>')
 
 
 def skyline(x0, y0, w, h):
@@ -79,11 +86,11 @@ def skyline(x0, y0, w, h):
         sx, sy = x0 + rng.uniform(8, w - 8), y0 + rng.uniform(8, h * 0.45)
         out.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{rng.choice([0.6, 0.8, 1.1])}" fill="#c9d1d9">'
                    f'{blink(rng, 0.1, slow=True)}</circle>')
-    for _ in range(5):                                               # a few sparkles
-        sx, sy, r = x0 + rng.uniform(20, w - 20), y0 + rng.uniform(12, h * 0.35), rng.uniform(3, 4.5)
+    for _ in range(12):                                              # sparkles
+        sx, sy, r = x0 + rng.uniform(20, w - 20), y0 + rng.uniform(12, h * 0.4), rng.uniform(3.5, 6.5)
         out.append(f'<path d="M{sx:.1f} {sy - r:.1f}L{sx + .9:.1f} {sy - .9:.1f}L{sx + r:.1f} {sy:.1f}L{sx + .9:.1f} '
                    f'{sy + .9:.1f}L{sx:.1f} {sy + r:.1f}L{sx - .9:.1f} {sy + .9:.1f}L{sx - r:.1f} {sy:.1f}L{sx - .9:.1f} '
-                   f'{sy - .9:.1f}Z" fill="#e6edf3">{blink(rng, 0.15, slow=True)}</path>')
+                   f'{sy - .9:.1f}Z" fill="#ffffff">{blink(rng, 0.0, slow=True)}</path>')
     windows = ["#39d353", "#26a641", "#39d353", "#f778ba", "#e3b341", "#58a6ff", "#bc8cff", "#ff7b72", "#56d4dd"]
     for layer, (shade, lit_p, scale) in enumerate([("#161b22", 0.18, 0.75), ("#21262d", 0.5, 1.0)]):
         x = x0 + 6 - (layer * 9)
@@ -103,8 +110,14 @@ def skyline(x0, y0, w, h):
             for wy in range(int(top) + 8, int(ground) - 6, 9):        # windows on a grid
                 for wx in range(int(x) + 5, int(x + bw) - 7, 8):
                     if rng.random() < lit_p:
-                        anim = blink(rng, 0.08) if layer and rng.random() < 0.3 else ""
-                        rect = (f'<rect x="{wx}" y="{wy}" width="4" height="4" rx="1" fill="{rng.choice(windows)}" '
+                        color, roll = rng.choice(windows), rng.random()
+                        if layer and roll < 0.12:
+                            anim = flash(rng, color)                 # bright white flash
+                        elif roll < (0.6 if layer else 0.3):
+                            anim = blink(rng, 0.0)                   # goes fully dark and back
+                        else:
+                            anim = ""
+                        rect = (f'<rect x="{wx}" y="{wy}" width="4" height="4" rx="1" fill="{color}" '
                                 f'opacity="{0.55 if not layer else 1}"')
                         out.append(f'{rect}>{anim}</rect>' if anim else rect + "/>")
             x += bw + rng.choice([0, 2, 4, 8])

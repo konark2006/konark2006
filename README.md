@@ -1,8 +1,8 @@
 <a href="https://github.com/konark2006">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg?v=4">
-    <source media="(prefers-color-scheme: light)" srcset="light_mode.svg?v=4">
-    <img alt="Konark's GitHub profile card" src="dark_mode.svg?v=4">
+    <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg?v=5">
+    <source media="(prefers-color-scheme: light)" srcset="light_mode.svg?v=5">
+    <img alt="Konark's GitHub profile card" src="dark_mode.svg?v=5">
   </picture>
 </a>
 
