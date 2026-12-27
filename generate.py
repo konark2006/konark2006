@@ -36,9 +36,9 @@ FOOTER = ["// featured: contradiction-detector", "// local LLMs + a Kev decision
 WIDTH = 58                       # characters per info line (key + dots + value)
 THEMES = {
     "dark_mode.svg":  {"bg": "#161b22", "text": "#c9d1d9", "key": "#ffa657", "value": "#a5d6ff", "dots": "#616e7f",
-                       "ok": "#3fb950", "add": "#3fb950", "art": "#c9d1d9"},
+                       "ok": "#3fb950", "add": "#3fb950", "art": "#8fd14f"},
     "light_mode.svg": {"bg": "#f6f8fa", "text": "#24292f", "key": "#953800", "value": "#0a3069", "dots": "#c2cfde",
-                       "ok": "#1a7f37", "add": "#1a7f37", "art": "#24292f"},
+                       "ok": "#1a7f37", "add": "#1a7f37", "art": "#2f7d1f"},
 }
 
 
@@ -111,7 +111,8 @@ def build(colors, s):
 
     step, top = 20, 30
     height = max(len(art), len(lines)) * step + top + 10
-    art_svg = "\n".join(f'<tspan x="15" y="{top + i * step}">{escape(row)}</tspan>' for i, row in enumerate(art))
+    art_top = top + max(0, len(lines) - len(art)) * step // 2          # centre the picture next to the text
+    art_svg = "\n".join(f'<tspan x="20" y="{art_top + i * step}">{escape(row)}</tspan>' for i, row in enumerate(art))
     text_svg = "\n".join(f'<tspan x="470" y="{top + i * step}">{line}</tspan>' for i, line in enumerate(lines))
     c = colors
     return f'''<?xml version="1.0" encoding="UTF-8"?>

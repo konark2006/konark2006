@@ -1,37 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,'Courier New',monospace" width="1030px" height="540px" font-size="16px">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,'Courier New',monospace" width="1030px" height="500px" font-size="16px">
 <style>
 @font-face { src: local('Consolas'), local('Consolas Bold'); font-family: 'ConsolasFallback'; font-display: swap; -webkit-size-adjust: 109%; size-adjust: 109%; }
 .t {fill: #c9d1d9;} .k {fill: #ffa657;} .v {fill: #a5d6ff;} .d {fill: #616e7f;} .ok {fill: #3fb950;}
 text, tspan {white-space: pre;}
 </style>
-<rect width="1030px" height="540px" fill="#161b22" rx="15"/>
-<text x="15" y="30" fill="#c9d1d9" class="ascii">
-<tspan x="15" y="30">    .,,,,,:,::;:;---~~~;,</tspan>
-<tspan x="15" y="50">   .,,. .         . .::~-:</tspan>
-<tspan x="15" y="70">   .                 . .;~:</tspan>
-<tspan x="15" y="90">  .                     ,=-.</tspan>
-<tspan x="15" y="110"> .,    ...    ,~=cxcc+,;**~,</tspan>
-<tspan x="15" y="130">.,.  ,:;-----;~OOoooo%Oxc+-,</tspan>
-<tspan x="15" y="150">.,..;~=++**- ~cxc~-;;~%x+~;,</tspan>
-<tspan x="15" y="170">.,,-===+***;~-~:-*c:-~c---;,.</tspan>
-<tspan x="15" y="190"> ,:-~~=-x*;=~~+, ::-cx-;;;;::,,.</tspan>
-<tspan x="15" y="210"> .::-==-cx;: ~Ox=-+xo~  :~cOxc-=-,..</tspan>
-<tspan x="15" y="230">  ,::-*c*xo,;c**==*ox:;.+%@@%8O*==c~:,.</tspan>
-<tspan x="15" y="250">  ,:;;;~*+o-    .*xxxx*~*%8x*xx*=*-*xc;.</tspan>
-<tspan x="15" y="270">  .:;=c+x~xx+,  ;====++~~*xxOoooxx=*;*=,.</tspan>
-<tspan x="15" y="290">  .:;xOoo+:~cxc+***++=;:**cOoooOOO8+=++=.</tspan>
-<tspan x="15" y="310">  .,~==coo*~,,-*ooOooxc;-cc+oOO88@@oxx=*:.</tspan>
-<tspan x="15" y="330">  .,,  .-~-*x-:,,-*cxc*;:;=c=x%@@8O8@@@O-,</tspan>
-<tspan x="15" y="350">   .;;:. , .,=+~-+~~-:....,-++*ox8@@@#Oo=,.</tspan>
-<tspan x="15" y="370">   .--,..:,;:,,;~+~-:.     .,~+~x@@#o*~~c;,.</tspan>
-<tspan x="15" y="390">  .... ,;::,:;;=~=-:.        .,:,=*=-;~cx=;,.</tspan>
-<tspan x="15" y="410">  .-~.,;-;;..:-==~:,           .,,;:;+*=;:;,,.</tspan>
-<tspan x="15" y="430">   ,:.,;;:,,,-~~-;,              ..:;-;:,:~+:,</tspan>
-<tspan x="15" y="450">      ,,;-,;+=--:,                 ..,-=+coOx-</tspan>
-<tspan x="15" y="470">      .,,;:==;:,.                   .:+oOooooO</tspan>
-<tspan x="15" y="490">        ...,..                       .;+oooooo</tspan>
-<tspan x="15" y="510">                                      .-cooooo</tspan>
+<rect width="1030px" height="500px" fill="#161b22" rx="15"/>
+<text x="15" y="30" fill="#8fd14f" class="ascii">
+<tspan x="20" y="40">           ..... ........... ...........</tspan>
+<tspan x="20" y="60">    .............::::::::::::...............</tspan>
+<tspan x="20" y="80">  ..........:::--=+++*+**++==--:::..........</tspan>
+<tspan x="20" y="100">.........::-=+*###%%@@@@@%%%##*+=--::.......</tspan>
+<tspan x="20" y="120">......::--=*#%@@@@@%%%%%%%@@@@@%%#+=-::.....</tspan>
+<tspan x="20" y="140">.....::-=#%@@@@%#**++====++*##%@@@%#+=-:....</tspan>
+<tspan x="20" y="160">....:-=+#%@@%%*++=-::::::---=+*#%@@@%*=-::..</tspan>
+<tspan x="20" y="180">...:-=+%@@@#*+**++++======+++**++*%@@%#+-::.</tspan>
+<tspan x="20" y="200"> .::=+%@@@#+==++========-=====+===*@@@@#=-::</tspan>
+<tspan x="20" y="220">..:-=#@@@#+===+=-::..:::::::--++==+#@@@%+=::</tspan>
+<tspan x="20" y="240">.::=+%@@%*+==+=-:...........:-=++=+*%@@@#=-:</tspan>
+<tspan x="20" y="260">.:-=+%@@@*===+=-:...........:-=++==+%@@@#=-:</tspan>
+<tspan x="20" y="280">.::-+#@@%*===++-::.........::-=+===*%@@@*=-:</tspan>
+<tspan x="20" y="300">..:-=*@@@#+===++=--::...:::-==+=-==#@@@%+=::</tspan>
+<tspan x="20" y="320">..::=+#@@%#+*#*+++===:::-======-==*%@@%*=-:.</tspan>
+<tspan x="20" y="340">...::=+#@@@#**##****=-::-++=----=*%@@%*=-:..</tspan>
+<tspan x="20" y="360">....::-=*%%@%###%%%*=-::-+*===+*#%@%#+=-:...</tspan>
+<tspan x="20" y="380">.....::-=+*%@@@%#***=----+*+*#%@@@#*=-::....</tspan>
+<tspan x="20" y="400">.......::-==*#%%%%%#=-::-+%%%%%#*+=-::......</tspan>
+<tspan x="20" y="420">..........::--=+***+-:::-=***+==-:::........</tspan>
+<tspan x="20" y="440">............::::::::::..:::::::::...........</tspan>
+<tspan x="20" y="460">............................................</tspan>
 </text>
 <text x="470" y="30" fill="#c9d1d9">
 <tspan x="470" y="30"><tspan class="t">konark2006@github </tspan><tspan class="t">————————————————————————————————————————</tspan></tspan>
@@ -52,8 +49,8 @@ text, tspan {white-space: pre;}
 <tspan x="470" y="330"><tspan class="t">. </tspan><tspan class="k">LinkedIn</tspan><tspan class="t">:</tspan><tspan class="d"> ............................... </tspan><tspan class="v">in/konark2006</tspan></tspan>
 <tspan x="470" y="350"><tspan class="t">. </tspan><tspan class="k">Telegram</tspan><tspan class="t">:</tspan><tspan class="d"> ................................. </tspan><tspan class="v">@konark2006</tspan></tspan>
 <tspan x="470" y="370"><tspan class="t">- GitHub Stats ———————————————————————————————————————————</tspan></tspan>
-<tspan x="470" y="390"><tspan class="t">. </tspan><tspan class="k">Repos</tspan><tspan class="t">:</tspan><tspan class="d"> .... </tspan><tspan class="v">12</tspan><tspan class="v"> {Contributed: 2}</tspan><tspan class="t"> | </tspan><tspan class="k">Stars</tspan><tspan class="t">:</tspan><tspan class="d"> .... </tspan><tspan class="v">4</tspan></tspan>
-<tspan x="470" y="410"><tspan class="t">. </tspan><tspan class="k">Commits</tspan><tspan class="t">:</tspan><tspan class="d"> .... </tspan><tspan class="v">222</tspan><tspan class="t"> | </tspan><tspan class="k">Followers</tspan><tspan class="t">:</tspan><tspan class="d"> .... </tspan><tspan class="v">2</tspan></tspan>
+<tspan x="470" y="390"><tspan class="t">. </tspan><tspan class="k">Repos</tspan><tspan class="t">:</tspan><tspan class="d"> .... </tspan><tspan class="v">9</tspan><tspan class="v"> {Contributed: 4}</tspan><tspan class="t"> | </tspan><tspan class="k">Stars</tspan><tspan class="t">:</tspan><tspan class="d"> .... </tspan><tspan class="v">4</tspan></tspan>
+<tspan x="470" y="410"><tspan class="t">. </tspan><tspan class="k">Commits</tspan><tspan class="t">:</tspan><tspan class="d"> .... </tspan><tspan class="v">384</tspan><tspan class="t"> | </tspan><tspan class="k">Followers</tspan><tspan class="t">:</tspan><tspan class="d"> .... </tspan><tspan class="v">2</tspan></tspan>
 <tspan x="470" y="430"><tspan class="t">——————————————————————————————————————————————————————————</tspan></tspan>
 <tspan x="470" y="450"><tspan class="d">// featured: contradiction-detector</tspan></tspan>
 <tspan x="470" y="470"><tspan class="d">// local LLMs + a Kev decision-model gate</tspan></tspan>
