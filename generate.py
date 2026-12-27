@@ -18,11 +18,11 @@ INFO = [
     ("Host", "Constructor University, Bremen (DE)"),
     ("Kernel", "B.Sc. Computer Science, 2024–2027"),
     ("IDE", "VS Code, Cursor, PyCharm, Claude Code"),
-    ("Languages.Programming", "Python, C/C++, SQL, Kotlin"),
+    ("Languages.Programming", "Python, C/C++, SQL, TypeScript"),
     ("Languages.Real", "English, German (basic)"),
     ("Focus", "AI Engineering, LLM pipelines, Backend"),
-    ("Now", "Research Intern @ Constructor Knowledge Labs"),
-    ("Also", "TA, Scientific Programming in Python"),
+    ("Experience", "AI Engineer Intern, Constructor KL"),
+    ("Also", "SDE Intern @ Bluestock, Python TA"),
 ]
 CONTACT = [
     ("Email", "itsmekonark@gmail.com"),
