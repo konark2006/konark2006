@@ -62,10 +62,6 @@ Data Structures & Algorithms, Programming in C/C++, Scientific Programming (Pyth
 Python · MLX · Qwen3.5 · gpt-oss-20b · Kev decision model · FastAPI
 - Finds contradictions between software requirements fully offline with free models: Qwen proposes pairs, a Kev decision-model gate drops harmless ones (31% fewer verifier calls, no real conflict lost), gpt-oss verifies; includes a web app and a comparison with formal reasoning (Prolog)
 
-### 📈 [IPO Web App](https://github.com/konark2006/ipo-web-app)
-Django · PostgreSQL · Django REST Framework · HTML · Bootstrap  
-- Built a production-grade IPO web platform featuring real-time data, authentication, admin dashboards, and RESTful APIs
-
 ### 📝 [Smart-Assess](https://github.com/konark2006/Smart-Assess)
 Flask · Google Gemini Vision API · Jinja2 · OCR · PyPDF2  
 - Developed an AI-powered exam evaluation platform enabling OCR-based answer extraction, automated feedback generation, and performance analytics
